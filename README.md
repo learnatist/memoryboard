@@ -1,7 +1,8 @@
 # Memoryboard daily poster
 
 Automated daily content for George & Ann Fisher's Memoryboard (board 21689):
-date, a joke, a quote, an "on this day" fact, a Diamondbacks line, a Seahawks
+date, a joke, a quote, an "on this day" fact, Vi at Silverstone highlights,
+a Diamondbacks line, a Seahawks
 line (game days), and weather (only when dramatic). One post per category per
 day; it works around posts the family makes by hand.
 
@@ -17,6 +18,10 @@ truth is that Replit project; this folder is the version-controlled copy.
   recycles on a fixed cycle. "On this day" pulls Wikipedia's curated *selected*
   feed (tone-filtered to skip war/disaster items) with a verified fallback bank.
   Live D-backs (MLB) and Seahawks (ESPN); weather via Open-Meteo.
+- `server/memoryboard/viEvents.ts` — hand-picked Vi at Silverstone highlights
+  per day (source calendar in `data/vi/YYYY-MM.csv`). Posts a "Today at Vi"
+  card with up to two events, plus a "Tomorrow" line when tomorrow's top event
+  needs a sign-up. **Refresh monthly**; days with no entry post no card.
 - `server/memoryboard/dailyRun.ts` — one daily pass (~1:05am Pacific). Posts
   only that day; dedups one-per-category-per-day and avoids recent jokes/quotes.
 - `server/memoryboard/route.ts` — Express handler at `/tasks/memoryboard`,
@@ -29,7 +34,7 @@ daily at 1:05am Pacific, with "notify on failure" enabled.
 
 ### Secrets (set in Replit, not here)
 `MB_ANON_KEY`, `MB_EMAIL`, `MB_PASSWORD`, `TASK_SECRET`, and `MB_TIMEZONE`
-(`America/Los_Angeles`; switch to `America/Phoenix` when the family moves).
+(`America/Phoenix`; also the default if unset).
 
 ## Deprecated implementation (v1 — RETIRED)
 

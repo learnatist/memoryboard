@@ -6,6 +6,8 @@
 // content does not repeat on a fixed cycle. Banks are also large enough that
 // the bank size comfortably exceeds the avoidance window.
 
+import { viCard } from "./viEvents";
+
 const MLB = "https://statsapi.mlb.com/api/v1";
 const DBACKS = 109;
 const ESPN_SEA = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/sea/schedule";
@@ -298,6 +300,12 @@ export function dateLine(dateStr: string): string {
   return `☀️ Today is ${wd},\n${months[m - 1]} ${ordinal(d)}.`;
 }
 
+// ---------- Vi at Silverstone: today's highlights (see viEvents.ts) ----------
+
+export function viTodayPost(today: string): string | null {
+  return viCard(today, addDays(today, 1));
+}
+
 // ---------- category classification (one post per category per day) ----------
 // D-backs and Seahawks are ONE post per team per day (result + game folded into
 // a single line). Tennis and anything else is uncapped.
@@ -307,6 +315,7 @@ export function categoryOf(text: string): string {
   if (t.startsWith("☀") || t.startsWith("📅")) return "date";
   if (t.startsWith("🤣")) return "joke";
   if (t.startsWith("🤔")) return "onthisday";
+  if (t.startsWith("🎭")) return "vi";
   if (t.startsWith('"') || t.startsWith("“")) return "quote";
   if (/⚾/.test(t) && /playoff/i.test(t)) return "playoffs";
   if (/⚾/.test(t)) return "dbacks";

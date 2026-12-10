@@ -17,7 +17,7 @@ export async function memoryboardTask(req: Request, res: Response): Promise<void
     res.status(403).json({ error: "forbidden" });
     return;
   }
-  const tz = process.env.MB_TIMEZONE || "America/Los_Angeles";
+  const tz = process.env.MB_TIMEZONE || "America/Phoenix";
   try {
     const result = await dailyRun(tz);
     // Non-200 if any individual post failed, so the external monitor flags it.

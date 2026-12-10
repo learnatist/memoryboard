@@ -2,7 +2,7 @@ import { login, postText, getScheduledMessages } from "./client";
 import {
   boardToday, addDays, dateLine, jokeFor, quoteFor, historyFor,
   dbacksTodayPost, playoffsTodayPost, seahawksTodayPost, cfbSaturdayPost,
-  weatherTodayPost, categoryOf,
+  weatherTodayPost, viTodayPost, categoryOf,
 } from "./content";
 
 export type RunResult = { today: string; posted: string[]; skipped: number; errors: string[] };
@@ -59,6 +59,7 @@ export async function dailyRun(tz: string): Promise<RunResult> {
   await once(jokeFor(today, recentJokes));
   await once(quoteFor(today, recentQuotes));
   await once(historyFor(today));
+  await once(viTodayPost(today));
   await once(await dbacksTodayPost(today, tz));
   await once(await playoffsTodayPost(today, tz));
   await once(await seahawksTodayPost(today, tz));
